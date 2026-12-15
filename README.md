@@ -44,15 +44,17 @@ node serve.js
 
 Then open http://localhost:8787.
 
-## Deploy on Cloudflare Pages (free)
+## Deploy on Cloudflare (free)
+
+`wrangler.jsonc` tells Cloudflare to publish the `public/` folder as a static site.
 
 1. Push this repo to GitHub.
-2. In the Cloudflare dashboard, go to **Workers & Pages → Create → Pages → Connect to Git** and pick this repo.
-3. Build settings: **Framework preset: None**, **Build command:** leave empty, **Build output directory:** `public`.
-4. Deploy. You'll get a `*.pages.dev` address, and every push to `main` redeploys automatically.
-5. Optional: under **Custom domains**, add something like `hectorbell.com`. Buy it through Cloudflare Registrar at cost, about $10/yr.
+2. In the Cloudflare dashboard, go to **Workers & Pages → Create → Import a repository**, connect GitHub and pick this repo.
+3. Keep the defaults: **Build command** empty, **Deploy command** `npx wrangler deploy`, **Path** `/`.
+4. Deploy. You'll get a `*.workers.dev` address, and every push to `main` redeploys automatically.
+5. Optional: under **Settings → Domains & Routes**, add a custom domain like `hectorbell.com`. Buy it through Cloudflare Registrar at cost, about $10/yr.
 
-Cloudflare serves `directing.html` at `/directing` automatically.
+`/directing` serves `directing.html`, just like the local preview.
 
 ## Before launch: replace the placeholders
 

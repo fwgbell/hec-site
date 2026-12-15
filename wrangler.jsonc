@@ -1,0 +1,11 @@
+// Cloudflare Workers config: publishes the static site in ./public.
+// No build step, no server code: Cloudflare serves these files directly.
+{
+  "name": "hec-site",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public",
+    // /directing serves directing.html, like the local preview does
+    "html_handling": "auto-trailing-slash"
+  }
+}
